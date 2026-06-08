@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teja Swaroop | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: #0a0a0a;
+            overflow: hidden;
+            padding: 0 8%;
+        }
+
+        /* Atmospheric blurred background layer (Keeping it same as requested) */
+        .hero-bg-blur {
+            position: absolute;
+            inset: 0;
+            background-image: url('assets/profile.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: blur(60px) brightness(0.4);
+            z-index: 1;
+        }
+
+        /* Framed Personal Image in the side middle */
+        .hero-image-side {
+            position: absolute;
+            top: 50%;
+            right: 8%;
+            transform: translateY(-50%);
+            z-index: 5;
+            height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-frame {
+            height: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(179, 142, 93, 0.3); /* Subtle Gold Border */
+            border-radius: 40px; /* The "Curver" */
+            backdrop-filter: blur(10px);
+            box-shadow: 0 30px 100px rgba(0,0,0,0.8);
+            overflow: hidden;
+            display: flex;
+        }
+
+        .image-frame img {
+            height: 100%;
+            width: auto;
+            border-radius: 28px; /* Inner Curver */
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .image-frame:hover img {
+            transform: scale(1.02);
+        }
+
+        /* Gradient fade for text readability */
+        .hero-gradient-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, 
+                rgba(10,10,10,1) 0%, 
+                rgba(10,10,10,0.7) 40%, 
+                transparent 100%
+            );
+            z-index: 3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 4;
+            max-width: 580px;
+            text-align: left;
+            color: #fff;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-sans);
+            font-size: 13px;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            display: block;
+            font-weight: 600;
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: clamp(3.5rem, 8vw, 6rem);
+            font-weight: 400;
+            line-height: 1;
+            margin-bottom: 25px;
+            letter-spacing: -0.01em;
+        }
+
+        .hero-desc {
+            font-size: 17px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            font-weight: 300;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 20px;
+        }
+
+        .hero-ctas .btn-outline {
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 8%;
+            z-index: 4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 10px;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 50px;
+            background: var(--accent-color);
+        }
+
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column;
+                height: auto;
+                min-height: 100vh;
+                padding: 140px 8% 80px;
+                justify-content: flex-start;
+            }
+            .hero-image-side {
+                position: relative;
+                top: 0;
+                right: 0;
+                transform: none;
+                height: 45vh; /* Balanced height for mobile */
+                width: 100%;
+                margin-bottom: 50px;
+                order: -1; /* Keep image at the top */
+            }
+            .image-frame {
+                border-radius: 30px; /* Scaled down curver for mobile */
+                padding: 8px;
+            }
+            .image-frame img {
+                border-radius: 22px;
+            }
+            .hero-content {
+                text-align: center;
+                max-width: 100%;
+            }
+            .hero-title {
+                font-size: 3.2rem;
+            }
+            .hero-ctas {
+                justify-content: center;
+            }
+            .hero-desc {
+                text-align: center; /* Center for mobile flow */
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-gradient-overlay {
+                background: linear-gradient(to top, rgba(10,10,10,1) 50%, rgba(10,10,10,0.6) 100%);
+            }
+            .scroll-indicator {
+                display: none; /* Hide scroll hint on short mobile hero to save space */
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="nav-brand">Teja Swaroop</a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Theme"></button>
+            </li>
+        </ul>
+        <button class="hamburger" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <!-- Background same as before -->
+            <div class="hero-bg-blur"></div>
+            <div class="hero-gradient-overlay"></div>
+            
+            <!-- Framed Pic in side middle -->
+            <div class="hero-image-side">
+                <div class="image-frame">
+                    <img src="assets/profile.jpg" alt="Teja Swaroop Portrait">
+                </div>
+            </div>
+
+            <div class="hero-content">
+                <span class="hero-subtitle">Engineer</span>
+                <h1 class="hero-title">Teja Swaroop</h1>
+                <p class="hero-desc">Crafting robust systems where <strong>meticulous attention to detail</strong> meets <strong>creative execution</strong>. Dedicated to transforming complex technical landscapes into seamless, elegant experiences through a lens of deep observation and purposeful design.</p>
+                <div class="hero-ctas">
+                    <a href="projects.html" class="btn btn-primary" style="border-radius: 50px;">Explore Work</a>
+                    <a href="contact.html" class="btn btn-outline" style="border-radius: 50px;">Get in Touch</a>
+                </div>
+            </div>
+
+            <div class="scroll-indicator">
+                <div class="scroll-line"></div>
+                <span>Scroll</span>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Teja Swaroop &bull; B.E. Computer Science &bull; Chandigarh University</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

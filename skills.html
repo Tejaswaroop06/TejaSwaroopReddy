@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills | Teja Swaroop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-category {
+            background: var(--surface-color);
+            padding: 40px;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-category:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .skill-category::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--accent-color);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition);
+        }
+
+        .skill-category:hover::after {
+            transform: scaleX(1);
+        }
+
+        .category-icon {
+            font-size: 30px;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .category-name {
+            font-family: var(--font-serif);
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            list-style: none;
+        }
+
+        .skill-tag {
+            background: var(--bg-color);
+            padding: 6px 14px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .skill-tag:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .soft-skills {
+            margin-top: 80px;
+        }
+
+        .soft-skills-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .soft-pill {
+            padding: 12px 30px;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 15px;
+            border-radius: 50px;
+            background: var(--surface-color);
+            transition: var(--transition);
+        }
+
+        .soft-pill:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="nav-brand">Teja Swaroop</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="skills.html" class="active">Skills</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Theme"></button>
+            </li>
+        </ul>
+        <button class="hamburger" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <main>
+        <section class="section">
+            <div class="section-header">
+                <span class="section-num">04</span>
+                <div class="section-title-wrap">
+                    <span class="section-eyebrow">Expertise & Tools</span>
+                    <h2 class="section-title">Technical Skills</h2>
+                </div>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <span class="category-icon">💻</span>
+                    <h3 class="category-name">Languages</h3>
+                    <ul class="skill-list">
+                        <li class="skill-tag">Python (OOP)</li>
+                        <li class="skill-tag">Java</li>
+                        <li class="skill-tag">SQL / PL</li>
+                        <li class="skill-tag">HTML5</li>
+                        <li class="skill-tag">CSS3</li>
+                        <li class="skill-tag">JavaScript</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <span class="category-icon">🌐</span>
+                    <h3 class="category-name">Frameworks & Web</h3>
+                    <ul class="skill-list">
+                        <li class="skill-tag">React</li>
+                        <li class="skill-tag">Node.js</li>
+                        <li class="skill-tag">REST APIs</li>
+                        <li class="skill-tag">Microservices</li>
+                        <li class="skill-tag">Express</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <span class="category-icon">⚙️</span>
+                    <h3 class="category-name">Systems & DB</h3>
+                    <ul class="skill-list">
+                        <li class="skill-tag">Linux CLI</li>
+                        <li class="skill-tag">Shell Scripting</li>
+                        <li class="skill-tag">Oracle SQL</li>
+                        <li class="skill-tag">MySQL</li>
+                        <li class="skill-tag">Git / GitHub</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <span class="category-icon">🚀</span>
+                    <h3 class="category-name">Focus Areas</h3>
+                    <ul class="skill-list">
+                        <li class="skill-tag">Cloud Infrastructure</li>
+                        <li class="skill-tag">Automation</li>
+                        <li class="skill-tag">DevOps</li>
+                        <li class="skill-tag">Distributed Systems</li>
+                        <li class="skill-tag">Computer Vision</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="soft-skills">
+                <div class="section-header">
+                    <span class="section-eyebrow" style="text-align: center; width: 100%;">Interpersonal Strengths</span>
+                </div>
+                <div class="soft-skills-flex">
+                    <span class="soft-pill">Analytical Mindset</span>
+                    <span class="soft-pill">Time Management</span>
+                    <span class="soft-pill">Calm Under Pressure</span>
+                    <span class="soft-pill">Strong Communicator</span>
+                    <span class="soft-pill">Multitasking</span>
+                    <span class="soft-pill">Problem Solving</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Teja Swaroop &bull; B.E. Computer Science &bull; Chandigarh University</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

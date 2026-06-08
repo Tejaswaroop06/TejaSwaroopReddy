@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Teja Swaroop</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 40px;
+        }
+
+        .project-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+            box-shadow: var(--shadow);
+        }
+
+        .project-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            border-bottom: 1px solid var(--border-color);
+            filter: grayscale(0.5);
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-image {
+            filter: grayscale(0);
+        }
+
+        .project-info {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-num {
+            font-family: var(--font-serif);
+            font-size: 32px;
+            font-style: italic;
+            color: var(--border-color);
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+
+        .project-title {
+            font-family: var(--font-serif);
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+        }
+
+        .project-desc {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .project-tag {
+            font-size: 11px;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--accent-color);
+        }
+
+        @media (max-width: 768px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="nav-brand">Teja Swaroop</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="projects.html" class="active">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Theme"></button>
+            </li>
+        </ul>
+        <button class="hamburger" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+
+    <main>
+        <section class="section">
+            <div class="section-header">
+                <span class="section-num">05</span>
+                <div class="section-title-wrap">
+                    <span class="section-eyebrow">Builder's Showcase</span>
+                    <h2 class="section-title">Academic Projects</h2>
+                </div>
+                <div class="section-line"></div>
+            </div>
+
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <article class="project-card">
+                    <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=1200')"></div>
+                    <div class="project-info">
+                        <span class="project-num">01</span>
+                        <h3 class="project-title">Smart Attendance System using QR Code</h3>
+                        <p class="project-desc">Automated attendance tracking using dynamic QR code generation and scanning — drastically reducing manual effort and eliminating proxy attendance in academic settings.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Python</span>
+                            <span class="project-tag">QR Code</span>
+                            <span class="project-tag">Automation</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="project-card">
+                    <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&q=80&w=1200')"></div>
+                    <div class="project-info">
+                        <span class="project-num">02</span>
+                        <h3 class="project-title">Library Management System</h3>
+                        <p class="project-desc">A complete system handling book inventory, member management, issue/return workflows, and automated fine calculation — built on Python and SQL backends.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Python</span>
+                            <span class="project-tag">SQL</span>
+                            <span class="project-tag">Database</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="project-card">
+                    <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1555949963-aa29bf18884a?auto=format&fit=crop&q=80&w=1200')"></div>
+                    <div class="project-info">
+                        <span class="project-num">03</span>
+                        <h3 class="project-title">Real-Time Sign Detector using ML</h3>
+                        <p class="project-desc">A machine learning system detecting and classifying hand signs in real time via webcam — exploring computer vision for accessibility-first applications.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">Python</span>
+                            <span class="project-tag">ML</span>
+                            <span class="project-tag">OpenCV</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 4 -->
+                <article class="project-card">
+                    <div class="project-image" style="background-image: url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&q=80&w=1200')"></div>
+                    <div class="project-info">
+                        <span class="project-num">04</span>
+                        <h3 class="project-title">CineMaa — Social Media for Movie Lovers</h3>
+                        <p class="project-desc">A niche social platform for cinema enthusiasts to review, discuss, and discover films. Full-stack app with a React frontend and Node.js REST API backend.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">React</span>
+                            <span class="project-tag">Node.js</span>
+                            <span class="project-tag">Full-Stack</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Teja Swaroop &bull; B.E. Computer Science &bull; Chandigarh University</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
